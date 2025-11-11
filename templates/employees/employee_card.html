@@ -1,0 +1,31 @@
+<div class="card" style="cursor: pointer;" onclick="location.href='/employees/{{ employee.id }}/'">
+    {% if employee.get_main_image %}
+        <img src="{{ employee.get_main_image.image.url }}" 
+             alt="{{ employee.get_full_name }}" 
+             style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;">
+    {% else %}
+        <div style="width: 100%; height: 200px; background: #ddd; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
+            Нет фото
+        </div>
+    {% endif %}
+    
+    <h3>{{ employee.first_name }} {{ employee.last_name }}</h3>
+    
+    <div class="skills">
+        {% for employee_skill in employee.employeeskill_set.all|slice:":3" %}
+            <span style="background: #eee; padding: 2px 6px; margin: 2px; border-radius: 3px; font-size: 0.8rem;">
+                {{ employee_skill.skill.name }}
+            </span>
+        {% endfor %}
+        {% if employee.employeeskill_set.count > 3 %}
+            <span style="color: #666;">+еще</span>
+        {% endif %}
+    </div>
+    
+    <p><strong>Стаж:</strong> {{ employee.get_experience_days }} дней</p>
+    
+    <button onclick="event.stopPropagation(); location.href='/employees/{{ employee.id }}/'" 
+            style="background: #333; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">
+        Подробнее
+    </button>
+</div>

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ employee.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if employee.get_main_image %}
+        <img src="{{ employee.get_main_image.image.url }}" 
+             alt="{{ employee.get_full_name }}" 
+             style="max-width: 300px; height: auto; border-radius: 8px;">
+    {% endif %}
+    
+    <h1>{{ employee.first_name }} {{ employee.last_name }}</h1>
+    
+    <div class="employee-info">
+        <p><strong>Пол:</strong> {{ employee.get_gender_display }}</p>
+        <p><strong>Стаж:</strong> {{ employee.get_experience_days }} дней</p>
+        {% if employee.workplace %}
+            <p><strong>Номер стола:</strong> {{ employee.workplace.desk_number }}</p>
+        {% endif %}
+    </div>
+    
+    <div class="skills">
+        <h2>Навыки</h2>
+        {% for employee_skill in employee.employeeskill_set.all %}
+            <div class="skill-item" style="margin: 0.5rem 0; padding: 0.5rem; background: #f5f5f5; border-radius: 4px;">
+                <strong>{{ employee_skill.skill.name }}</strong> 
+                ({{ employee_skill.skill.category.get_name_display }}) - 
+                Уровень: {{ employee_skill.level }}/10
+            </div>
+        {% empty %}
+            <p>Навыки не указаны.</p>
+        {% endfor %}
+    </div>
+    
+    {% if gallery_images %}
+        <div class="gallery">
+            <h2>Галерея</h2>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                {% for image in gallery_images %}
+                    <img src="{{ image.image.url }}" 
+                         alt="Галерея {{ forloop.counter }}" 
+                         style="max-width: 200px; height: auto; border-radius: 4px;">
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

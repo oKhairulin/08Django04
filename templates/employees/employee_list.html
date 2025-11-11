@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Список сотрудников{% endblock %}
+
+{% block content %}
+<h1>Список сотрудников</h1>
+
+<div class="employee-grid">
+    {% for employee in page_obj %}
+        {% include 'employees/employee_card.html' %}
+    {% empty %}
+        <p>Нет сотрудников для отображения.</p>
+    {% endfor %}
+</div>
+
+<div style="text-align: center; margin: 2rem 0;">
+    {% if page_obj.has_previous %}
+        <a href="?page=1" style="padding: 0.5rem 1rem; margin: 0 0.25rem; text-decoration: none; background: #333; color: white; border-radius: 4px;">&laquo; первая</a>
+        <a href="?page={{ page_obj.previous_page_number }}" style="padding: 0.5rem 1rem; margin: 0 0.25rem; text-decoration: none; background: #333; color: white; border-radius: 4px;">предыдущая</a>
+    {% endif %}
+
+    <span style="padding: 0.5rem 1rem; margin: 0 0.25rem; background: #666; color: white; border-radius: 4px;">
+        Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" style="padding: 0.5rem 1rem; margin: 0 0.25rem; text-decoration: none; background: #333; color: white; border-radius: 4px;">следующая</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}" style="padding: 0.5rem 1rem; margin: 0 0.25rem; text-decoration: none; background: #333; color: white; border-radius: 4px;">последняя &raquo;</a>
+    {% endif %}
+</div>
+{% endblock %}
